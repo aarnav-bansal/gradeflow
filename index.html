@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GradeFlow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #fff7f0, #fff0e6);
+      }
+      .glassmorphism {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #ff8c42, #ff5722);
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(255, 107, 61, 0.4);
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+      }
+      .waving-hand {
+        animation: wave-animation 2.5s infinite;
+        transform-origin: 70% 70%;
+        display: inline-block;
+      }
+      @keyframes wave-animation {
+        0% {
+          transform: rotate(0deg);
+        }
+        10% {
+          transform: rotate(14deg);
+        }
+        20% {
+          transform: rotate(-8deg);
+        }
+        30% {
+          transform: rotate(14deg);
+        }
+        40% {
+          transform: rotate(-4deg);
+        }
+        50% {
+          transform: rotate(10deg);
+        }
+        60% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+      .feedback-button {
+        transition: all 0.2s ease-in-out;
+      }
+      .feedback-button:hover {
+        transform: scale(1.1);
+      }
+      .feedback-button.selected {
+        transform: scale(1.1);
+        box-shadow: 0 0 0 2px #ff8c42;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <div class="min-h-screen flex flex-col">
+      <header class="w-full py-5 px-8 flex justify-between items-center z-10">
+        <div class="flex items-center space-x-2">
+          <span class="material-icons text-orange-500 text-3xl"
+            >auto_awesome</span
+          >
+          <h1 class="text-2xl font-bold text-gray-800">GradeFlow</h1>
+        </div>
+        <div class="flex items-center space-x-8">
+          <nav
+            class="hidden md:flex items-center space-x-8 text-gray-600 font-medium"
+          >
+            <a class="hover:text-orange-500 transition-colors" href="#"
+              >Dashboard</a
+            >
+            <a class="hover:text-orange-500 transition-colors" href="#"
+              >History</a
+            >
+            <a class="hover:text-orange-500 transition-colors" href="#"
+              >Settings</a
+            >
+            <a class="hover:text-orange-500 transition-colors" href="#"
+              >Help Center</a
+            >
+          </nav>
+          <button
+            class="material-icons text-gray-600 hover:text-orange-500 transition-colors text-3xl"
+          >
+            notifications
+          </button>
+          <img
+            alt="Teacher's profile picture"
+            class="w-12 h-12 rounded-full border-2 border-white shadow-lg"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqpcoUj3ag5OZ41OdRiUw3V_08KyPzTKz5AlD4qlwhDOMQia9O5SJNrrfKtCA1fMM8GweeEAJ1FhgTS8RoqdMmgLC4UywBbaygls7_y4fmcFxbN-ZqFQXdBLVXKdhtL29g0b_Q0XiTSOisBjstRj7fTnjZTuF_amEE2cYwoSoMT37T1LRCj456vsApEP_JvWJgnO8METFYfpdynAIC9hn9-brBWxnG7bfzN0jSZGb8yWVQ0DDhYatJ8mi10ul9cK_MfxOL94vsKw"
+          />
+        </div>
+      </header>
+      <main
+        class="flex-grow flex flex-col items-center px-4 pt-10 sm:pt-16 md:pt-20"
+      >
+        <div class="relative max-w-4xl mx-auto w-full">
+          <div
+            class="absolute -top-20 -left-20 w-40 h-40 bg-orange-200 rounded-full opacity-30 mix-blend-multiply filter blur-xl animate-blob"
+          ></div>
+          <div
+            class="absolute -bottom-20 -right-20 w-40 h-40 bg-purple-200 rounded-full opacity-30 mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"
+          ></div>
+          <div
+            class="absolute -bottom-10 left-20 w-40 h-40 bg-pink-200 rounded-full opacity-30 mix-blend-multiply filter blur-xl animate-blob animation-delay-4000"
+          ></div>
+          <div class="relative z-10 text-center w-full mb-10">
+            <h2
+              class="text-4xl md:text-5xl font-bold text-gray-800 tracking-tight mb-4"
+            >
+              Welcome back, <span class="text-orange-500">Sarah</span>!
+              <span class="waving-hand text-4xl">👋</span>
+            </h2>
+            <p class="text-lg md:text-xl text-gray-600">
+              Working by your side, every step of the way.
+            </p>
+          </div>
+          <div class="relative w-full max-w-3xl mx-auto mb-12">
+            <div class="glassmorphism p-8 md:p-12">
+              <div class="flex flex-col items-center">
+                <img
+                  alt="Friendly mascot waving"
+                  class="w-32 h-auto mb-6"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKDE3fH0H1AsTg07sAeP7Ke-T997OxWuDUMCRMCPd9hieCH3lF0s9fw0rbJG299g1sLcrLF4uDsa_rnUY1bjMNhWnYqhIwewtYXAFLkki1aDsCqjlnWNyopUDDW_YDKLjDJZ8H7qFYRtoL0_yvftToW5xrYAzxl_8dW6wgyk2SBMjAwc3s55XU9QIk4I9_rTN-XNBPoi5aI80Bd4akYrI3nfaYeLJtn41V8gHkBzEg4Jihobd56U73RFN3AFMJVghkALfs2ursXQ"
+                />
+                <h3 class="text-2xl font-semibold text-gray-800 mb-2">
+                  Ready to Start?
+                </h3>
+                <p class="text-gray-600 mb-6">
+                  Let's begin a new grading session.
+                </p>
+                <button
+                  class="btn-primary text-white font-bold py-4 px-8 rounded-full flex items-center space-x-3 text-lg"
+                >
+                  <span class="material-icons">add_circle</span>
+                  <span>Grade New Test</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="w-full max-w-6xl mx-auto px-4">
+          <div class="flex justify-between items-center mb-6">
+            <div class="flex items-center space-x-4">
+              <h3 class="text-2xl font-semibold text-gray-700">
+                Recent Grading Runs
+              </h3>
+              <a
+                class="text-sm font-medium text-orange-500 hover:underline"
+                href="#"
+                >View All</a
+              >
+            </div>
+            <div class="glassmorphism p-3 rounded-2xl hidden md:flex">
+              <div class="flex items-center space-x-4">
+                <p class="text-sm font-medium text-gray-700">
+                  How do you like these tags?
+                </p>
+                <div class="flex space-x-2">
+                  <button
+                    class="feedback-button w-8 h-8 rounded-full bg-white flex items-center justify-center text-lg shadow"
+                  >
+                    👍
+                  </button>
+                  <button
+                    class="feedback-button w-8 h-8 rounded-full bg-white flex items-center justify-center text-lg shadow"
+                  >
+                    👎
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="glassmorphism p-6 flex flex-col justify-between card-hover transition-all duration-300"
+            >
+              <div>
+                <div class="flex items-center mb-2">
+                  <span
+                    class="text-xs font-semibold text-green-800 bg-green-200 py-1.5 px-3 rounded-full whitespace-nowrap flex items-center"
+                  >
+                    Completed
+                  </span>
+                </div>
+                <h4 class="text-lg font-semibold text-gray-800 mb-1">
+                  Biology Midterm - Cell Division
+                </h4>
+                <p class="text-sm text-gray-500 mb-4">
+                  Completed on October 25, 2023
+                </p>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center -space-x-2">
+                  <img
+                    alt="Student avatar"
+                    class="w-8 h-8 rounded-full border-2 border-white"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkhZbfMPme7tlckVLcFrD_xKkpl56WXlzoNSYEsvw5lctpxop300IhZp4IE4iSHXfLbaSibHdLAlCnwE7KzrxlezMQ-oavJZ7GgPOfGpwiZ_t5nxrHJ7p01g9I4mE0hLqKkhNCczeapgoQcMlS1Zmzuumm3bV9GFzF0QdUdrCaEyRcxZZKSK6u_b5B8iUJVREfAjEDOzml_QLHfyvifjAOc9o7ShwkD57HVvppzPh_p4Fv-cDUT6PAuUjWreQl1nzhd0PqKJW3wA"
+                  />
+                  <img
+                    alt="Student avatar"
+                    class="w-8 h-8 rounded-full border-2 border-white"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc5JsVuaj2gcjVEZE_01vrcICD_ajnQB6hpBkTcEz733OgmYKC98sQTnv_7QscZPI3G_r30wOBEoLmkYbMH2vHddI-h3DZ6aql6aLc_AYJbl_TSW9_CWzULdxf7yJsUtgUOG2qKN78zsAFxlvaE-t99saFuyyHvSDNQZCmBwoioQxI4IjpDxqTQff6ocOIYkRdgAT2e0ECg_DTISbM21OaSgdzXlkJf4NpKAUqP4GghyInY3RyzgqqqMMTjfFjJAloenlCjXQfg"
+                  />
+                  <img
+                    alt="Student avatar"
+                    class="w-8 h-8 rounded-full border-2 border-white"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoDi5-77w2fDlPA4RAkmU0SmSv5kI0XrWIqhb6Zi1drNVWq7RGWQHBOa0QT-v-87d12BTfD6ZigocXC6oQYnk_IgTMdmxViI7lUi3BLGCsHKnKSXNTYFEz3VFvI2BZQl_F1DEukrqBFruRLvhYwdjtY4P_fBImu35c_lOCrPABZab3wRz-6jxKGO_9kIXLo2MasbnjVcOSjc-xBDjs-i7MjREJPMXGkjv-bzpwjxCS1fpYudehQ44jtTq-gKy3LJExJne9uA2EPQ"
+                  />
+                  <div
+                    class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-semibold text-gray-600 border-2 border-white"
+                  >
+                    +22
+                  </div>
+                </div>
+                <button class="text-orange-500 font-semibold hover:underline">
+                  View Results
+                </button>
+              </div>
+            </div>
+            <div
+              class="glassmorphism p-6 flex flex-col justify-between card-hover transition-all duration-300"
+            >
+              <div>
+                <div class="flex items-center mb-2">
+                  <span
+                    class="text-xs font-semibold border border-blue-500 text-blue-700 py-1.5 px-4 rounded-full whitespace-nowrap"
+                    >In Progress</span
+                  >
+                </div>
+                <h4 class="text-lg font-semibold text-gray-800 mb-1">
+                  History Essay - The Renaissance
+                </h4>
+                <p class="text-sm text-gray-500 mb-4">
+                  Started on October 26, 2023
+                </p>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                <div
+                  class="bg-blue-500 h-2.5 rounded-full"
+                  style="width: 45%"
+                ></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <p class="text-sm text-gray-500">12/28 Reviewed</p>
+                <button class="text-orange-500 font-semibold hover:underline">
+                  Continue Review
+                </button>
+              </div>
+            </div>
+            <div
+              class="glassmorphism p-6 flex flex-col justify-between card-hover transition-all duration-300"
+            >
+              <div>
+                <div class="flex items-center mb-2">
+                  <span
+                    class="text-xs font-semibold text-red-800 bg-red-200 py-1.5 px-3 rounded-full whitespace-nowrap flex items-center"
+                  >
+                    <span class="w-2 h-2 bg-red-500 rounded-full mr-1.5"></span
+                    >Needs Attention
+                  </span>
+                </div>
+                <h4 class="text-lg font-semibold text-gray-800 mb-1">
+                  Math Quiz - Algebra Basics
+                </h4>
+                <p class="text-sm text-gray-500 mb-4">
+                  Completed on October 24, 2023
+                </p>
+              </div>
+              <div class="flex items-center justify-between">
+                <p class="text-sm text-red-600 flex items-center">
+                  <span class="material-icons text-base mr-1"
+                    >error_outline</span
+                  >
+                  3 new flags
+                </p>
+                <button class="text-orange-500 font-semibold hover:underline">
+                  Review Flags
+                </button>
+              </div>
+            </div>
+            <div
+              class="bg-transparent border border-dashed border-gray-400 rounded-2xl p-6 flex flex-col items-center justify-center text-center card-hover transition-all duration-300 hover:border-orange-500 hover:bg-white/10"
+            >
+              <div
+                class="w-16 h-16 rounded-full border-2 border-gray-400 flex items-center justify-center mb-4"
+              >
+                <span class="material-icons text-gray-500 text-3xl">add</span>
+              </div>
+              <h4 class="text-lg font-semibold text-gray-700 mb-1">
+                Start a New Grading Run
+              </h4>
+              <p class="text-sm text-gray-500">
+                Your recent activity will show up here.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GradeFlow - AI Grading Assistant</title>
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link
+      as="style"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Lexend:wght@400;500;700;900"
+      onload="this.rel='stylesheet'"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+      :root {
+        --brand-primary: #f97316;
+        --brand-secondary: #ffedd5;
+        --brand-text-primary: #1e293b;
+        --brand-text-secondary: #64748b;
+        --brand-background: #f8fafc;
+        --glass-bg: rgba(255, 255, 255, 0.1);
+        --glass-border: rgba(255, 255, 255, 0.2);
+        --progress-ring-bg: rgba(255, 255, 255, 0.2);
+        --progress-ring-fg: #ffffff;
+      }
+      body {
+        font-family: "Lexend", sans-serif;
+        color: var(--brand-text-primary);
+      }
+      .stage-item {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .stage-active {
+        @apply opacity-100 scale-100;
+      }
+      .stage-inactive {
+        @apply opacity-50 scale-95;
+      }
+      .stage-complete .icon-wrapper svg {
+        @apply text-white;
+      }
+      .stage-complete .icon-wrapper {
+        @apply bg-[var(--brand-primary)] border-transparent;
+      }
+      .stage-complete .stage-line {
+        @apply bg-[var(--brand-primary)];
+      }
+      .icon-wrapper {
+        @apply w-12 h-12 rounded-full border-2 border-orange-200 flex items-center justify-center transition-all duration-300 bg-white/30;
+      }
+      .animate-blob {
+        animation: blob 15s infinite;
+      }
+      @keyframes blob {
+        0%,
+        100% {
+          transform: translate(0px, 0px) scale(1);
+        }
+        25% {
+          transform: translate(60px, -100px) scale(1.2);
+        }
+        50% {
+          transform: translate(-40px, 40px) scale(0.8);
+        }
+        75% {
+          transform: translate(20px, -50px) scale(1.1);
+        }
+      }
+      .progress-ring {
+        transform: rotate(-90deg);
+      }
+      .progress-ring__circle {
+        transition: stroke-dashoffset 0.5s;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        stroke: url(#gradient);
+      }
+      #gradient stop:nth-child(1) {
+        stop-color: #fb923c;
+      }
+      #gradient stop:nth-child(2) {
+        stop-color: #f97316;
+      }
+      #gradient stop:nth-child(3) {
+        stop-color: #ea580c;
+      }
+    </style>
+  </head>
+  <body class="bg-orange-50 text-slate-800">
+    <div
+      class="relative flex size-full min-h-screen flex-col items-center justify-center bg-gradient-to-br from-orange-50 via-amber-100 to-orange-50 p-4 group/design-root overflow-hidden"
+    >
+      <div
+        class="absolute top-0 -left-1/4 w-96 h-96 bg-orange-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"
+      ></div>
+      <div
+        class="absolute top-1/4 -right-1/4 w-96 h-96 bg-amber-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"
+        style="animation-delay: 4s"
+      ></div>
+      <div
+        class="absolute -bottom-1/4 left-1/3 w-96 h-96 bg-red-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"
+        style="animation-delay: 8s"
+      ></div>
+      <div
+        class="relative z-10 flex flex-col items-center justify-center w-full max-w-4xl space-y-12"
+      >
+        <div class="text-center">
+          <h1
+            class="text-4xl md:text-5xl font-bold leading-tight mb-3 bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-amber-700"
+          >
+            Hold tight, we're working on it.
+          </h1>
+          <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+            GradeFlow's AI is analyzing the submitted tests. You can see the
+            progress below as we move through each stage.
+          </p>
+        </div>
+        <div class="flex items-center justify-center space-x-4 md:space-x-8">
+          <div
+            class="relative stage-item stage-complete"
+            data-stage="uploading"
+          >
+            <div class="flex flex-col items-center space-y-2">
+              <div class="icon-wrapper">
+                <svg
+                  class="w-6 h-6 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M5 13l4 4L19 7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+              </div>
+              <p class="text-xs font-medium text-slate-500">Uploading</p>
+            </div>
+            <div
+              class="absolute top-1/2 left-full w-8 md:w-16 h-0.5 stage-line bg-orange-200 -translate-y-4"
+            ></div>
+          </div>
+          <div class="relative stage-item stage-active" data-stage="parsing">
+            <div class="flex flex-col items-center space-y-2">
+              <div class="relative w-20 h-20 flex items-center justify-center">
+                <svg class="absolute w-full h-full progress-ring">
+                  <defs>
+                    <linearGradient
+                      id="gradient"
+                      x1="0%"
+                      x2="100%"
+                      y1="0%"
+                      y2="100%"
+                    >
+                      <stop offset="0%"></stop>
+                      <stop offset="50%"></stop>
+                      <stop offset="100%"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle
+                    class="text-orange-200/50"
+                    cx="40"
+                    cy="40"
+                    fill="transparent"
+                    r="34"
+                    stroke="currentColor"
+                    stroke-width="6"
+                  ></circle>
+                  <circle
+                    class="progress-ring__circle"
+                    cx="40"
+                    cy="40"
+                    fill="transparent"
+                    r="34"
+                    stroke-dasharray="213.52"
+                    stroke-dashoffset="128.11"
+                    stroke-linecap="round"
+                    stroke-width="6"
+                  ></circle>
+                </svg>
+                <div class="flex flex-col items-center">
+                  <span class="text-2xl font-bold text-orange-700">40%</span>
+                </div>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">Parsing</p>
+            </div>
+            <div
+              class="absolute top-1/2 left-full w-8 md:w-16 h-0.5 stage-line bg-orange-200 -translate-y-4"
+            ></div>
+          </div>
+          <div class="relative stage-item stage-inactive" data-stage="grading">
+            <div class="flex flex-col items-center space-y-2">
+              <div class="icon-wrapper">
+                <svg
+                  class="w-6 h-6 text-orange-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+              </div>
+              <p class="text-xs font-medium text-slate-500">Grading</p>
+            </div>
+            <div
+              class="absolute top-1/2 left-full w-8 md:w-16 h-0.5 stage-line bg-orange-200 -translate-y-4"
+            ></div>
+          </div>
+          <div class="relative stage-item stage-inactive" data-stage="feedback">
+            <div class="flex flex-col items-center space-y-2">
+              <div class="icon-wrapper">
+                <svg
+                  class="w-6 h-6 text-orange-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+              </div>
+              <p class="text-xs font-medium text-slate-500">Feedback</p>
+            </div>
+            <div
+              class="absolute top-1/2 left-full w-8 md:w-16 h-0.5 stage-line bg-orange-200 -translate-y-4"
+            ></div>
+          </div>
+          <div class="relative stage-item stage-inactive" data-stage="flagging">
+            <div class="flex flex-col items-center space-y-2">
+              <div class="icon-wrapper">
+                <svg
+                  class="w-6 h-6 text-orange-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6H8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                </svg>
+              </div>
+              <p class="text-xs font-medium text-slate-500">Insights</p>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <p class="text-sm text-orange-600 font-medium">
+            Parsing student #12: "History of Space Exploration"...
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

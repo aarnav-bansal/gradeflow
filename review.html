@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GradeFlow - Review Summary</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style type="text/tailwindcss">
+      @layer base {
+        :root {
+          --brand-primary: #f58a3d;
+          --brand-secondary: #4a4a4a;
+          --background-primary: #f7f7f7;
+          --background-secondary: #ffffff;
+          --text-primary: #181411;
+          --text-secondary: #57534e;
+          --border-color: #e7e5e4;
+          --glass-bg: rgba(255, 255, 255, 0.5);
+          --glass-border: rgba(255, 255, 255, 0.2);
+          --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        body {
+          font-family: "Lexend", sans-serif;
+        }
+      }
+      @layer utilities {
+        .flowy-bg {
+          background-image: radial-gradient(
+              circle at 10% 20%,
+              rgba(245, 138, 61, 0.1),
+              transparent 30%
+            ),
+            radial-gradient(
+              circle at 80% 90%,
+              rgba(245, 138, 61, 0.1),
+              transparent 30%
+            );
+        }
+        .glassmorphism {
+          background: var(--glass-bg);
+          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px);
+          border: 1px solid var(--glass-border);
+          box-shadow: 0 4px 30px var(--shadow-color);
+        }
+        .checklist-item {
+          opacity: 0;
+          transform: translateY(20px);
+          animation: slide-in 0.5s forwards;
+        }
+        @keyframes slide-in {
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .waving-mascot {
+          animation: wave 2s ease-in-out infinite;
+        }
+        @keyframes wave {
+          0%,
+          100% {
+            transform: rotate(0deg);
+          }
+          25% {
+            transform: rotate(15deg);
+          }
+          75% {
+            transform: rotate(-15deg);
+          }
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[var(--background-primary)] text-[var(--text-primary)] flowy-bg"
+  >
+    <div class="relative flex min-h-screen flex-col overflow-x-hidden">
+      <header class="sticky top-0 z-50 w-full glassmorphism">
+        <div
+          class="container mx-auto flex items-center justify-between px-6 py-4"
+        >
+          <div class="flex items-center gap-3">
+            <svg
+              class="h-8 w-8 text-[var(--brand-primary)]"
+              fill="none"
+              viewBox="0 0 48 48"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 6H42L36 24L42 42H6L12 24L6 6Z"
+                fill="currentColor"
+              ></path>
+            </svg>
+            <h1 class="text-2xl font-bold tracking-tighter">GradeFlow</h1>
+          </div>
+          <nav class="hidden items-center gap-8 md:flex">
+            <a
+              class="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+              href="#"
+              >Dashboard</a
+            >
+            <a
+              class="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+              href="#"
+              >Assignments</a
+            >
+            <a
+              class="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+              href="#"
+              >Students</a
+            >
+            <a
+              class="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-primary)]"
+              href="#"
+              >Settings</a
+            >
+          </nav>
+          <div class="flex items-center gap-4">
+            <div
+              class="h-10 w-10 rounded-full bg-cover bg-center"
+              style="
+                background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBei0_Ycp50SgbZjXLR6PM31KBpjcLrT3uz2MUY7e0zMGHpObFY9mXlvpcBUpKC2AhNSExv_gOl1jR_SBn76D4oDDydRO2JzMMgXlnt4k70A6OkCdVupG2qtNnKSd22P68J2HaGf7PxcZblxxTJ8GW5SEY3gAPR5zWaRONkM6VA_jpsSw-iGaEily42XZaELwQAAcG--0RORRZ7qqPHNMalJFjF2NI9TvlwfXnXMbCzdBeWr1-FsVk5yt9Sy2h02yyyddBrgGU7iZla');
+              "
+            ></div>
+          </div>
+        </div>
+      </header>
+      <main
+        class="container mx-auto flex flex-1 flex-col items-center justify-center p-6 lg:p-12"
+      >
+        <div class="w-full max-w-4xl space-y-12">
+          <div class="text-center">
+            <h2 class="text-4xl font-bold tracking-tight md:text-5xl">
+              Your Grading is Complete!
+            </h2>
+            <p class="mt-4 text-lg text-[var(--text-secondary)]">
+              Let's wrap things up. Here's a summary of what you've reviewed.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 gap-12 md:grid-cols-2">
+            <div
+              class="rounded-2xl bg-[var(--background-secondary)] p-8 shadow-lg transition-shadow duration-300 hover:shadow-xl"
+            >
+              <h3 class="text-2xl font-semibold">Reviewed Items</h3>
+              <p class="mb-6 mt-2 text-sm text-[var(--text-secondary)]">
+                A quick look at the freshly graded assignments.
+              </p>
+              <div class="space-y-4">
+                <div
+                  class="checklist-item flex items-center gap-4"
+                  style="animation-delay: 0.2s"
+                >
+                  <div
+                    class="flex h-6 w-6 items-center justify-center rounded-full bg-green-100 text-green-600"
+                  >
+                    <svg
+                      class="h-4 w-4"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        clip-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        fill-rule="evenodd"
+                      ></path>
+                    </svg>
+                  </div>
+                  <p class="text-sm">
+                    Alex Johnson, Math Test 1:
+                    <span class="font-semibold">85%</span>
+                  </p>
+                </div>
+                <div
+                  class="checklist-item flex items-center gap-4"
+                  style="animation-delay: 0.4s"
+                >
+                  <div
+                    class="flex h-6 w-6 items-center justify-center rounded-full bg-green-100 text-green-600"
+                  >
+                    <svg
+                      class="h-4 w-4"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        clip-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        fill-rule="evenodd"
+                      ></path>
+                    </svg>
+                  </div>
+                  <p class="text-sm">
+                    Sarah Lee, Math Test 1:
+                    <span class="font-semibold">92%</span>
+                  </p>
+                </div>
+                <div
+                  class="checklist-item flex items-center gap-4"
+                  style="animation-delay: 0.6s"
+                >
+                  <div
+                    class="flex h-6 w-6 items-center justify-center rounded-full bg-green-100 text-green-600"
+                  >
+                    <svg
+                      class="h-4 w-4"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        clip-rule="evenodd"
+                        d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                        fill-rule="evenodd"
+                      ></path>
+                    </svg>
+                  </div>
+                  <p class="text-sm">
+                    David Chen, Math Test 1:
+                    <span class="font-semibold">78%</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="rounded-2xl bg-[var(--background-secondary)] p-8 shadow-lg transition-shadow duration-300 hover:shadow-xl"
+            >
+              <h3 class="text-2xl font-semibold">Export Grades</h3>
+              <p class="mb-6 mt-2 text-sm text-[var(--text-secondary)]">
+                Choose a format and download your results.
+              </p>
+              <div class="space-y-4">
+                <fieldset>
+                  <legend class="sr-only">Export options</legend>
+                  <div class="space-y-3">
+                    <label
+                      class="flex cursor-pointer items-center justify-between rounded-lg border border-[var(--border-color)] p-4 transition-all has-[:checked]:border-[var(--brand-primary)] has-[:checked]:ring-2 has-[:checked]:ring-[var(--brand-primary)]"
+                    >
+                      <span class="font-medium">CSV</span>
+                      <input
+                        class="h-4 w-4 border-[var(--border-color)] text-[var(--brand-primary)] focus:ring-[var(--brand-primary)]"
+                        name="export-option"
+                        type="radio"
+                        value="csv"
+                      />
+                    </label>
+                    <label
+                      class="flex cursor-pointer items-center justify-between rounded-lg border border-[var(--border-color)] p-4 transition-all has-[:checked]:border-[var(--brand-primary)] has-[:checked]:ring-2 has-[:checked]:ring-[var(--brand-primary)]"
+                    >
+                      <span class="font-medium">Per-student PDF</span>
+                      <input
+                        class="h-4 w-4 border-[var(--border-color)] text-[var(--brand-primary)] focus:ring-[var(--brand-primary)]"
+                        name="export-option"
+                        type="radio"
+                        value="pdf-student"
+                      />
+                    </label>
+                    <label
+                      class="flex cursor-pointer items-center justify-between rounded-lg border border-[var(--border-color)] p-4 transition-all has-[:checked]:border-[var(--brand-primary)] has-[:checked]:ring-2 has-[:checked]:ring-[var(--brand-primary)]"
+                    >
+                      <span class="font-medium">All-in-one PDF</span>
+                      <input
+                        checked=""
+                        class="h-4 w-4 border-[var(--border-color)] text-[var(--brand-primary)] focus:ring-[var(--brand-primary)]"
+                        name="export-option"
+                        type="radio"
+                        value="pdf-all"
+                      />
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+              <button
+                class="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brand-primary)] px-6 py-3 text-base font-bold text-white shadow-lg transition-transform duration-300 hover:scale-105"
+              >
+                <svg
+                  class="h-5 w-5"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    clip-rule="evenodd"
+                    d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                    fill-rule="evenodd"
+                  ></path>
+                </svg>
+                <span>Export Now</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="flex flex-col items-center justify-center gap-6 rounded-2xl bg-gradient-to-br from-orange-100 to-amber-100 p-8 text-center"
+          >
+            <div class="waving-mascot">
+              <img
+                alt="Waving Mascot"
+                class="h-40 w-auto"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2p3QgS_aKpgIEc_qlbAB9GguDXiLgNSEfxuhawC-LX8CBmVLDaRMcrSJk36nFXn8jvhx7J9g-L-pq9dPi3bqEYlCbW4zPWXKFTLbUJbm7dk5zeIbBThrGP6ya0wtB8Ur4BpY2MK2UqG8FHiszTgJBtCmDuInzus8hzEuMRxCOX2o3uYgbqEnjbYuvhh7LIABRA5il4C82P57UqMyPHs8yS9IiEcB6Rml9rX6aRVbK3LT1gqBPh-lNjjC3UpUJb2R-PmNj3sExHhBp"
+              />
+            </div>
+            <div class="max-w-md">
+              <p class="text-3xl font-bold text-gray-800">
+                All done! Great work.
+              </p>
+              <p class="mt-2 text-base text-gray-600">
+                You've successfully reviewed and exported the grades. Keep up
+                the excellent work!
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
